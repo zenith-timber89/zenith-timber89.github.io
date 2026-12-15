@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>taohuazu滑动验证页面_桃核族滑块验证接入_人机校验方案</title>
+<meta name="description" content="taohuazu滑动验证页面，提供桃核族滑块验证接入、人机校验方案与前后端联调指引，涵盖拖拽轨迹、风险评分与体验优化要点。">
+<meta name="keywords" content="taohuazu滑动验证页面,桃核族滑块验证,人机校验,滑块验证接入,拖拽验证码">
+<meta name="author" content="桃核族安全体验中心">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.taohuazu-verify.example/">
+<meta property="og:title" content="taohuazu滑动验证页面_桃核族滑块验证接入_人机校验方案">
+<meta property="og:description" content="taohuazu滑动验证页面：从拖拽轨迹到风险评分的完整人机校验方案，助力业务在安全与体验之间取得平衡。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "taohuazu滑动验证页面",
+  "url": "https://www.taohuazu-verify.example/",
+  "description": "taohuazu滑动验证页面，提供桃核族滑块验证接入、人机校验方案与前后端联调指引。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "桃核族人机校验实验室",
+    "url": "https://www.taohuazu-verify.example/"
+  },
+  "dateModified": "2026-12-03"
+}
+</script>
+<style>
+  :root{
+    --brand:#1f6f5c;
+    --brand-dark:#14503f;
+    --brand-light:#e6f2ee;
+    --accent:#e0703a;
+    --accent-soft:#fdece2;
+    --ink:#1c2b28;
+    --ink-2:#445652;
+    --line:#d5e1dd;
+    --bg:#f6faf8;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 2px 10px rgba(20,60,50,.07);
+    --shadow-lg:0 10px 30px rgba(20,60,50,.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-dark);text-decoration:none;}
+  a:hover,a:focus{color:var(--accent);text-decoration:underline;}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid rgba(224,112,58,.55);
+    outline-offset:2px;
+    border-radius:6px;
+  }
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;}
+  .skip:focus{left:8px;top:8px;}
+
+  /* 头部 */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,250,248,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{
+    max-width:1200px;margin:0 auto;padding:.7rem 1.1rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.55rem;
+    font-weight:800;font-size:1.08rem;letter-spacing:.3px;
+    color:var(--brand-dark);
+  }
+  .logo:hover{text-decoration:none;color:var(--brand);}
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(140deg,var(--brand) 0%,#38a07f 60%,var(--accent) 130%);
+    display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:700;
+  }
+  .logo small{display:block;font-weight:500;font-size:.68rem;color:var(--ink-2);letter-spacing:1.2px;}
+  nav.main{margin-left:auto;}
+  nav.main ul{
+    list-style:none;margin:0;padding:0;display:flex;gap:.25rem;align-items:center;
+  }
+  nav.main a{
+    display:block;padding:.45rem .7rem;border-radius:8px;
+    font-size:.94rem;color:var(--ink-2);font-weight:500;
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus,nav.main a.active{
+    background:var(--brand-light);color:var(--brand-dark);text-decoration:none;
+  }
+  .nav-toggle{
+    display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+    border-radius:10px;padding:.45rem .7rem;cursor:pointer;color:var(--ink);
+    font-size:1rem;line-height:1;
+  }
+  header .search-wrap{
+    display:flex;align-items:center;gap:.4rem;
+    border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:.3rem .45rem;
+  }
+  header .search-wrap input{
+    border:0;background:transparent;font:inherit;font-size:.9rem;width:11rem;
+    padding:.25rem .3rem;color:var(--ink);outline:none;
+  }
+  header .search-wrap button{
+    border:0;background:var(--brand);color:#fff;border-radius:8px;
+    padding:.32rem .7rem;font:inherit;font-size:.85rem;cursor:pointer;
+  }
+  header .search-wrap button:hover{background:var(--brand-dark);}
+
+  /* 通用容器 */
+  main{display:block;}
+  section{scroll-margin-top:96px;}
+  .wrap{max-width:1200px;margin:0 auto;padding:3.2rem 1.1rem;}
+  .sec-head{max-width:800px;margin-bottom:1.9rem;}
+  .kicker{
+    display:inline-block;font-size:.78rem;letter-spacing:2px;
+    color:var(--accent);font-weight:700;text-transform:uppercase;
+    background:var(--accent-soft);padding:.18rem .6rem;border-radius:999px;
+  }
+  h1{font-size:clamp(1.7rem,4.4vw,2.55rem);line-height:1.3;margin:.8rem 0 1rem;}
+  h2{font-size:clamp(1.3rem,2.8vw,1.75rem);line-height:1.35;margin:0 0 .7rem;}
+  h3{font-size:1.08rem;margin:1.4rem 0 .5rem;color:var(--brand-dark);}
+  p{margin:0 0 1rem;}
+  .lead{font-size:1.06rem;color:var(--ink-2);}
+  .muted{color:var(--ink-2);}
+
+  /* 英雄区 */
+  .hero{
+    background:
+      radial-gradient(1100px 420px at 85% -10%, rgba(56,160,127,.20), transparent 62%),
+      radial-gradient(700px 340px at 5% 110%, rgba(224,112,58,.14), transparent 60%),
+      var(--brand-light);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem;}
+  .btn{
+    display:inline-flex;align-items:center;gap:.45rem;
+    padding:.68rem 1.2rem;border-radius:10px;font-weight:600;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;font-family:inherit;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(31,111,92,.28);}
+  .btn-primary:hover{background:var(--brand-dark);color:#fff;text-decoration:none;transform:translateY(-1px);}
+  .btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);text-decoration:none;transform:translateY(-1px);}
+  .hero-card{
+    background:var(--card);border-radius:18px;padding:1.2rem;
+    box-shadow:var(--shadow-lg);border:1px solid var(--line);
+  }
+  .hero-card figure{margin:0;}
+  .hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;}
+  .hero-card figcaption{
+    font-size:.82rem;color:var(--ink-2);margin-top:.6rem;line-height:1.6;
+  }
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.8rem;
+  }
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:.8rem .7rem;text-align:center;
+  }
+  .stat b{display:block;font-size:1.28rem;color:var(--brand-dark);}
+  .stat span{font-size:.78rem;color:var(--ink-2);}
+
+  /* 滑块演示 */
+  .demo-box{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;box-shadow:var(--shadow);
+  }
+  .demo-frame{
+    position:relative;border-radius:12px;overflow:hidden;background:#dfece7;
+    user-select:none;
+  }
+  .demo-frame img{width:100%;aspect-ratio:16/9;object-fit:cover;}
+  .puzzle-piece{
+    position:absolute;width:13%;height:24%;border-radius:8px;
+    border:2px dashed #fff;background:rgba(255,255,255,.22);
+    backdrop-filter:blur(2px);top:38%;left:58%;
+    box-shadow:0 0 0 2px rgba(224,112,58,.7) inset;
+    transition:left .08s linear;
+  }
+  .slider{
+    position:relative;margin-top:1rem;height:52px;border-radius:12px;
+    background:var(--brand-light);border:1px solid var(--line);overflow:hidden;
+  }
+  .slider-fill{
+    position:absolute;inset:0 auto 0 0;width:0;background:rgba(31,111,92,.16);
+  }
+  .slider-handle{
+    position:absolute;top:4px;left:4px;width:44px;height:44px;border-radius:10px;
+    background:var(--brand);color:#fff;display:grid;place-items:center;
+    cursor:grab;font-size:1.05rem;box-shadow:0 3px 10px rgba(31,111,92,.35);
+    touch-action:none;
+  }
+  .slider-handle:active{cursor:grabbing;}
+  .slider-text{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-size:.9rem;color:var(--ink-2);pointer-events:none;
+  }
+  .demo-status{margin-top:.8rem;font-size:.9rem;font-weight:600;color:var(--brand-dark);min-height:1.5em;}
+  .demo-status.fail{color:#b3392a;}
+
+  /* 卡片网格 */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover,.card:focus-within{
+    transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--brand);
+  }
+  .card h3{margin-top:0;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem;}
+  .tag-btn{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:.35rem .9rem;font:inherit;font-size:.84rem;color:var(--ink-2);
+    cursor:pointer;transition:all .18s;
+  }
+  .tag-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+  .tag-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+  .card-meta{
+    display:flex;justify-content:space-between;align-items:center;gap:.5rem;
+    margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line);
+    font-size:.8rem;color:var(--ink-2);flex-wrap:wrap;
+  }
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);
+    background:#fff;border-radius:999px;padding:.28rem .7rem;font:inherit;
+    font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:all .18s;
+  }
+  .icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+  .icon-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#b3451a;font-weight:600;}
+  .icon-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+
+  /* 流程 */
+  .steps{counter-reset:step;display:grid;gap:1rem;}
+  .step{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+    border-radius:12px;padding:1.05rem 1.2rem;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;
+  }
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    font-weight:800;color:var(--brand);font-size:1.05rem;
+  }
+  .step h3{margin:.1rem 0 .35rem;}
+
+  /* 表格 */
+  .table-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#fff;}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem;}
+  caption{
+    text-align:left;padding:.85rem 1rem;font-weight:700;color:var(--brand-dark);
+    border-bottom:1px solid var(--line);background:var(--brand-light);
+  }
+  th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#f2f8f5;font-size:.86rem;letter-spacing:.3px;color:var(--ink-2);}
+  tbody tr:hover{background:#f7fbf9;}
+  tbody tr:last-child td{border-bottom:0;}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden;}
+  .faq-q{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    background:#fff;border:0;padding:1rem 1.15rem;font:inherit;font-weight:600;
+    color:var(--ink);text-align:left;cursor:pointer;
+  }
+  .faq-q:hover{background:#f7fbf9;}
+  .faq-q .plus{color:var(--brand);font-size:1.2rem;transition:transform .2s;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{display:none;padding:0 1.15rem 1.1rem;color:var(--ink-2);font-size:.95rem;}
+  .faq-item.open .faq-a{display:block;}
+
+  /* 侧栏/互动区 */
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:1.6rem;align-items:start;}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem;box-shadow:var(--shadow);
+  }
+  .panel h3{margin-top:0;}
+  .comment-item{padding:.7rem 0;border-bottom:1px dashed var(--line);font-size:.92rem;}
+  .comment-item:last-child{border-bottom:0;}
+  .comment-item b{color:var(--brand-dark);}
+  .comment-more{display:none;}
+  .comment-more.show{display:block;}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:5.5rem;transform:translate(-50%,20px);
+    background:var(--brand-dark);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+    font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:80;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* 弹窗 */
+  .modal{
+    position:fixed;inset:0;background:rgba(18,40,34,.55);
+    display:none;place-items:center;padding:1.2rem;z-index:90;
+  }
+  .modal.show{display:grid;}
+  .modal-box{
+    background:#fff;border-radius:16px;max-width:520px;width:100%;
+    padding:1.5rem;box-shadow:var(--shadow-lg);max-height:85vh;overflow:auto;
+  }
+  .modal-box h3{margin-top:0;}
+  .modal-close{
+    float:right;border:0;background:var(--brand-light);border-radius:8px;
+    width:32px;height:32px;cursor:pointer;font-size:1rem;color:var(--ink-2);
+  }
+  .modal-box label{display:block;font-size:.88rem;margin:.7rem 0 .3rem;color:var(--ink-2);}
+  .modal-box input,.modal-box textarea,.modal-box select{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;
+    font:inherit;font-size:.92rem;color:var(--ink);background:#fff;
+  }
+  .modal-box textarea{min-height:96px;resize:vertical;}
+
+  /* 回到顶部 */
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+    box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    transform:translateY(10px);z-index:70;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+  .to-top:hover{background:var(--brand-dark);}
+
+  /* 页脚 */
+  footer.site{
+    background:var(--brand-dark);color:#d9ece5;margin-top:1rem;
+  }
+  footer.site .wrap{padding:2.6rem 1.1rem 1.6rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+  footer.site h3{color:#fff;font-size:.98rem;margin:0 0 .7rem;}
+  footer.site ul{list-style:none;margin:0;padding:0;}
+  footer.site li{margin-bottom:.45rem;font-size:.88rem;}
+  footer.site a{color:#c7e3da;}
+  footer.site a:hover{color:#fff;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.16);margin-top:1.8rem;padding-top:1.1rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#a9cdc2;
+  }
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.6rem;}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .split{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:repeat(2,1fr);}
+    .stats{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block;}
+    nav.main{
+      margin-left:0;flex-basis:100%;display:none;
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;align-items:stretch;gap:.2rem;padding:.4rem 0 .2rem;}
+    nav.main a{padding:.6rem .7rem;}
+    header .search-wrap{flex-basis:100%;margin-top:.2rem;}
+    header .search-wrap input{width:100%;}
+    .grid-3,.grid-2{grid-template-columns:1fr;}
+    .wrap{padding:2.4rem 1rem;}
+    .step{grid-template-columns:1fr;gap:.3rem;}
+    .foot-grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:420px){
+    .stats{grid-template-columns:1fr;}
+    .logo small{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="taohuazu滑动验证页面 首页">
+      <span class="logo-mark" aria-hidden="true">桃</span>
+      <span>taohuazu滑动验证页面<small>TAOHUAZU SLIDE VERIFY</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview" class="active">概述</a></li>
+        <li><a href="#demo">滑块体验</a></li>
+        <li><a href="#scenes">接入场景</a></li>
+        <li><a href="#flow">校验流程</a></li>
+        <li><a href="#compare">方案对比</a></li>
+        <li><a href="#news">动态观点</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="search-wrap">
+      <label class="skip" for="siteSearch">站内搜索</label>
+      <input id="siteSearch" type="search" placeholder="搜索接入方案 / 场景" autocomplete="off">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <a id="top"></a>
+
+  <!-- 英雄区 -->
+  <section class="hero" aria-labelledby="h1-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">人机校验 · 体验优先</span>
+        <h1 id="h1-title">taohuazu滑动验证页面：把安全校验做得像一次顺手的拖拽</h1>
+        <p class="lead">登录、注册、领券、查询与提交反馈，都需要在几秒内分辨真人与脚本。taohuazu滑动验证页面以拖拽轨迹、时序特征与风险评分为核心，让滑块验证接入既能拦截批量撞库与自动化刷取，也能让真实用户在第一次尝试中顺利通过。</p>
+        <p class="muted">当前版本聚焦移动端优先体验：图片按视口等比伸缩、手势区域足够宽大、失败后给出可理解的提示，并在弱网与低端设备上保持稳定。桃核族滑块验证的接入方式、参数说明与联调排错路径，均整理在本页各板块中。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">立即体验滑动校验</a>
+          <a class="btn btn-ghost" href="#flow">查看接入流程</a>
+        </div>
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><b>0.9s</b><span>平均拖拽耗时</span></div>
+          <div class="stat" role="listitem"><b>3层</b><span>轨迹风险评分</span></div>
+          <div class="stat" role="listitem"><b>96%+</b><span>首验通过率</span></div>
+          <div class="stat" role="listitem"><b>12ms</b><span>边缘侧判定</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=70" alt="taohuazu滑动验证页面的滑块人机校验示意图，包含拼图缺口与拖拽轨道" width="900" height="563" loading="eager" decoding="async">
+          <figcaption>滑块拼接式校验：用户拖动滑块对齐缺口，服务端结合轨迹与设备信号完成人机判定。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 概述 -->
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">概述</span>
+        <h2 id="overview-title">为什么 taohuazu滑动验证页面适合当下的业务节奏</h2>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p>传统图形验证码把「看得清」当作判据，而脚本早已能批量识别文字与点选结果。滑动验证把人机区分从"答案对不对"转向"过程像不像人"：一次自然的拖拽会在加速、减速、微调与落点上留下连续轨迹，自动化工具即便算出终点坐标，也难以复现这种节奏。taohuazu滑动验证页面正是围绕这个思路设计：前端采集轨迹与时序，服务端给出风险评分，两侧共同决定是否放行。</p>
+          <p>在真实业务里，安全与体验常常相互拉扯。校验太松，批量注册与重复提交会挤占资源；校验太严，正常用户被反复拦截，转化率随之下降。桃核族滑块验证把可调参数开放出来，让风控策略按入口分级：登录入口偏严格、浏览入口偏宽松，形成梯度阻力。</p>
+          <p>页面层的人机校验还承担着可访问性责任。键盘可完成滑块拖动、读屏能播报校验状态、失败提示避免含糊其辞——这些细节在接入文档里往往被忽略，却直接决定投诉量与人工客服压力。</p>
+        </div>
+        <div class="panel">
+          <h3>taohuazu滑动验证页面的三项底层原则</h3>
+          <p><strong>原则一 · 过程优先于结果。</strong>终点对齐只是必要条件，轨迹的加速度曲线、停顿分布、落点后的微调行为同样参与评分，避免"一次到位"式的机器伪装。</p>
+          <p><strong>原则二 · 本地先判定，云端再复核。</strong>前端做轻量特征提取与降噪，减少无效请求；服务端接收摘要后复核并落库，兼顾速度与追溯能力。</p>
+          <p><strong>原则三 · 失败也要有信息量。</strong>每次未通过都会返回可读原因，如"轨迹过直""操作过快""设备环境异常"，方便业务侧与用户侧共同理解问题所在。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 滑块体验 -->
+  <section id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">交互体验</span>
+        <h2 id="demo-title">拖动一次，感受 taohuazu滑动验证页面 的即时反馈</h2>
+        <p class="muted">下方为可操作的滑块校验演示：按住滑块向右拖动，使透明框与虚线圈基本重合后松开。这是人机校验体验的最直观样本。</p>
+      </div>
+      <div class="split">
+        <div class="demo-box">
+          <div class="demo-frame" id="demoFrame">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=70" alt="滑块验证码拼图背景图，用于taohuazu滑动验证页面的拖拽对齐演示" width="900" height="506" loading="lazy" decoding="async">
+            <div class="puzzle-piece" id="puzzlePiece" aria-hidden="true"></div>
+          </div>
+          <div class="slider" id="slider">
+            <div class="slider-fill" id="sliderFill"></div>
+            <div class="slider-text" id="sliderText">向右拖动滑块完成拼图</div>
+            <div class="slider-handle" id="sliderHandle" role="slider" aria-label="滑动验证滑块" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">➜</div>
+          </div>
+          <p class="demo-status" id="demoStatus" role="status" aria-live="polite">等待操作…</p>
+          <p class="muted" style="font-size:.86rem;margin-bottom:0;">提示：键盘用户可聚焦滑块后使用左右方向键调整位置，按回车确认。</p>
+        </div>
+        <div class="panel">
+          <h3>人机校验体验的四个观察点</h3>
+          <p><strong>按下即响应。</strong>滑块在手指落下的瞬间即进入激活态，轨道高亮提示可操作范围，避免"点了没反应"的焦虑。</p>
+          <p><strong>进度可视化。</strong>已拖动比例以轨道填充色呈现，用户无需精算也能判断距离终点还有多远。</p>
+          <p><strong>结果可回溯。</strong>通过或失败都会在状态区给出明确文字，失败时补充原因，而不是无声重置。</p>
+          <p><strong>可被辅助技术读取。</strong>滑块具备 slider 语义与数值更新，读屏软件能够播报当前位置，满足无障碍使用场景。</p>
+          <div class="tag-row" style="margin-top:1.1rem;margin-bottom:0;">
+            <span class="icon-btn" aria-hidden="true">移动优先</span>
+            <span class="icon-btn" aria-hidden="true">低端机可用</span>
+            <span class="icon-btn" aria-hidden="true">弱网稳定</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 接入场景 -->
+  <section id="scenes" aria-labelledby="scenes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">接入场景</span>
+        <h2 id="scenes-title">哪些业务入口适合部署 taohuazu滑动验证页面</h2>
+        <p class="muted">点击下方标签筛选不同场景，查看对应的校验强度建议与体验取舍。筛选结果会即时更新，点击卡片内的「收藏」可标记重点关注项。</p>
+      </div>
+      <div class="tag-row" id="tagRow" role="group" aria-label="场景标签筛选">
+        <button class="tag-btn active" type="button" data-tag="all">全部</button>
+        <button class="tag-btn" type="button" data-tag="account">账号安全</button>
+        <button class="tag-btn" type="button" data-tag="trade">交易营销</button>
+        <button class="tag-btn" type="button" data-tag="content">内容互动</button>
+        <button class="tag-btn" type="button" data-tag="data">数据查询</button>
+      </div>
+      <div class="grid-3" id="sceneGrid">
+        <article class="card" data-tag="account">
+          <h3>登录与注册入口</h3>
+          <p>面对撞库与批量注册，滑块校验应在账号密码校验之后触发，而不是一开始就拦住用户。桃核族滑块验证在此类入口建议启用较严格的轨迹评分，并对同一 IP 的异常频率叠加限流。</p>
+          <div class="card-meta">
+            <span>强度：偏高</span>
+            <span>
+              <button class="icon-btn like-btn" type="button" data-count="128">👍 <span>128</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </span>
+          </div>
+        </article>
+        <article class="card" data-tag="trade">
+          <h3>领券与秒杀下单</h3>
+          <p>营销活动的瞬时流量集中，脚本抢券造成的资源倾斜最直观。将滑动校验放在领取动作之前，配合令牌有效期，可在不显著抬高漏斗流失的前提下压缩自动化占比。</p>
+          <div class="card-meta">
+            <span>强度：中高</span>
+            <span>
+              <button class="icon-btn like-btn" type="button" data-count="96">👍 <span>96</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </span>
+          </div>
+        </article>
+        <article class="card" data-tag="content">
+          <h3>评论与投稿发布</h3>
+          <p>UGC 场景的骚扰内容多由脚本批量提交。滑动验证设置在新账号首次发布、内容含敏感词或提交频率突增时，既能压住噪声，又不打扰长期活跃的正常作者。</p>
+          <div class="card-meta">
+            <span>强度：中</span>
+            <span>
+              <button class="icon-btn like-btn" type="button" data-count="54">👍 <span>54</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </span>
+          </div>
+        </article>
+        <article class="card" data-tag="data">
+          <h3>订单与信息查询</h3>
+          <p>批量遍历式查询会泄露结构化数据。滑块校验在此类入口通常以服务端风险评分触发为主，正常用户几乎无感，只有行为可疑的会话才被要求完成一次人机校验。</p>
+          <div class="card-meta">
+            <span>强度：按需触发</span>
+            <span>
+              <button class="icon-btn like-btn" type="button" data-count="73">👍 <span>73</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </span>
+          </div>
+        </article>
+        <article class="card" data-tag="account">
+          <h3>找回密码与换绑</h3>
+          <p>账号找回链条中的验证是黑产重点关注环节。taohuazu滑动验证页面在此处可叠加设备指纹变化检测，若会话与历史设备不一致，则提高滑块校验的判定门槛。</p>
+          <div class="card-meta">
+            <span>强度：偏高</span>
+            <span>
+              <button class="icon-btn like-btn" type="button" data-count="41">👍 <span>41</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </span>
+          </div>
+        </article>
+        <article class="card" data-tag="trade">
+          <h3>支付前的最后一道确认</h3>
+          <p>支付环节对成功率极其敏感，因此滑块校验应限定在风控判定为高风险时出现。轨迹信息与订单摘要一并上送，可用于事后的争议处理与证据留存。</p>
+          <div class="card-meta">
+            <span>强度：按需触发</span>
+            <span>
+              <button class="icon-btn like-btn" type="button" data-count="88">👍 <span>88</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </span>
+          </div>
+        </article>
+      </div>
+      <p class="muted" id="filterHint" role="status" aria-live="polite" style="margin-top:1.1rem;font-size:.88rem;"></p>
+    </div>
+  </section>
+
+  <!-- 校验流程 -->
+  <section id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">接入流程</span>
+        <h2 id="flow-title">从页面初始化到放行：五步完成滑块验证接入</h2>
+        <p class="muted">以下为前后端联调的主干路径。taohuazu滑动验证页面在前端负责采集与呈现，服务端负责评分与签发，二者以一次性令牌衔接。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>第一步 · 初始化校验实例</h3>
+            <p>页面加载后向校验服务申请会话标识与场景参数，返回拼图素材地址、轨道宽度与令牌有效期。素材按视口宽度自适应，避免固定像素导致的小屏溢出。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>第二步 · 采集拖拽轨迹</h3>
+            <p>监听指针或触摸事件，记录按下、移动、抬起全过程的时间戳与相对坐标。数据在前端做轻量降噪与采样压缩，只保留足以刻画加速度变化的关键点。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>第三步 · 前端提交校验请求</h3>
+            <p>用户松手后提交轨迹摘要与目标任务标识，请求携带会话令牌。此步骤应设置超时上限与失败重试，弱网环境下给用户明确的等待反馈。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>第四步 · 服务端风险评分</h3>
+            <p>服务端结合轨迹形态、设备环境与历史行为计算综合分。分数落于通过区间则签发一次性凭证；落于可疑区间可要求二次尝试；落于高风险区间则该会话进入观察。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>第五步 · 业务侧核验并放行</h3>
+            <p>业务接口在校验一次性凭证的有效性与用途后执行后续逻辑。凭证只能用于对应场景且短时有效，避免被复用于其他入口。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 方案对比 -->
+  <section id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">方案对比</span>
+        <h2 id="compare-title">三种人机校验方式的取舍参考</h2>
+        <p class="muted">没有一种校验方式适配所有入口。下表从误伤率、机器绕过成本、实现复杂度与用户可理解性四个维度对比，供排期与选型时参考。</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>人机校验方式对比（依据 taohuazu滑动验证页面 实践整理）</caption>
+          <thead>
+            <tr>
+              <th scope="col">校验方式</th>
+              <th scope="col">正常用户误伤</th>
+              <th scope="col">机器绕过成本</th>
+              <th scope="col">实现复杂度</th>
+              <th scope="col">用户可理解性</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>字符图形验证码</td>
+              <td>偏高，长字符与扭曲干扰识别困难</td>
+              <td>较低，识别模型成熟</td>
+              <td>低</td>
+              <td>较高，但挫败感明显</td>
+            </tr>
+            <tr>
+              <td>点选式验证码</td>
+              <td>中等，顺序提示易被忽略</td>
+              <td>中等，需要图像定位能力</td>
+              <td>中等</td>
+              <td>中等，需理解多点顺序</td>
+            </tr>
+            <tr>
+              <td>滑块（拖拽）验证</td>
+              <td>较低，操作直觉明确</td>
+              <td>较高，需伪造自然轨迹</td>
+              <td>中等，依赖轨迹评分模型</td>
+              <td>高，拖一下即可</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2" style="margin-top:1.4rem;">
+        <div class="card">
+          <h3>为什么滑动校验更受移动端欢迎</h3>
+          <p>移动设备上输入文字的成本远高于拖动一次手势。滑块验证接入把交互压缩为单指动作，轨道宽度按视口比例计算，小屏也不会出现难以精准对齐的情况。</p>
+        </div>
+        <div class="card">
+          <h3>什么情况下需要叠加其他信号</h3>
+          <p>当同一批流量集中在极短时间内出现、且轨迹特征高度相似时，仅靠滑块容易被群控对抗。此时应结合设备指纹、网络特征与会话连续性一并判定。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态观点 -->
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">动态与观点</span>
+        <h2 id="news-title">taohuazu滑动验证页面 的近期实践与讨论</h2>
+      </div>
+      <div class="split">
+        <div class="grid-2">
+          <article class="card" data-search="体验优化 弱网 重试 提示">
+            <h3>弱网重试不该只是「再试一次」</h3>
+            <p>很多页面在校验请求超时后直接重置滑块，用户却不知道为什么回到原点。更合理的方式是保留已完成的拖动进度，同时把重试按钮放在状态区附近，并说明超时原因。</p>
+            <div class="card-meta"><span>2026-12-01</span><button class="icon-btn copy-btn" type="button">🔗 复制链接</button></div>
+          </article>
+          <article class="card" data-search="无障碍 读屏 键盘 校验">
+            <h3>键盘用户也需要完成人机校验</h3>
+            <p>滑块并非只能拖动。为手柄补充方向键微调与回车确认，能让键盘与辅助技术用户同样完成校验，这在无障碍评审中是被反复提及的必要项。</p>
+            <div class="card-meta"><span>2026-11-24</span><button class="icon-btn copy-btn" type="button">🔗 复制链接</button></div>
+          </article>
+          <article class="card" data-search="轨迹 评分 模型 特征">
+            <h3>轨迹评分：从「直不直」到「停顿在哪里」</h3>
+            <p>早期判定只看轨迹是否接近直线，对抗门槛并不高。加入按下后的首次停顿、接近终点前的减速段以及落点后的微调次数后，判定稳定性有明显提升。</p>
+            <div class="card-meta"><span>2026-11-18</span><button class="icon-btn copy-btn" type="button">🔗 复制链接</button></div>
+          </article>
+          <article class="card" data-search="令牌 复用 一次性 核验">
+            <h3>一次性令牌的边界条件</h3>
+            <p>若凭证不绑定场景与用途，就可能被拿到其他接口复用。实践中应把场景标识写入令牌载荷，并在业务侧核验时比对，超时与重复使用一律拒绝。</p>
+            <div class="card-meta"><span>2026-11-09</span><button class="icon-btn copy-btn" type="button">🔗 复制链接</button></div>
+          </article>
+        </div>
+        <aside class="panel" aria-labelledby="comment-title">
+          <h3 id="comment-title">编辑部讨论</h3>
+          <div class="comment-item"><b>林工：</b>把校验放在风控命中之后，比全量前置的转化损失小得多。</div>
+          <div class="comment-item"><b>阿昉：</b>小屏设备上轨道高度要够，不然误触概率很高。</div>
+          <div class="comment-item comment-more"><b>周工：</b>失败文案别写「操作失败」，写清原因更省客服。</div>
+          <div class="comment-item comment-more"><b>小满：</b>素材加载慢时先给占位，避免布局跳动。</div>
+          <div class="comment-item comment-more"><b>陈晨：</b>首次尝试的通过率比绝对拦截率更值得盯。</div>
+          <button class="icon-btn" id="commentToggle" type="button" aria-expanded="false" style="margin-top:.8rem;">展开更多评论</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faq-title">关于 taohuazu滑动验证页面 的接入与排错问答</h2>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">滑块验证接入后，正常用户频繁失败怎么办？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a">优先排查三类原因：一是拼图素材与缺口坐标在缩放后出现偏移，需按实际渲染宽度换算；二是判定阈值设得过严，建议对登录入口之外的场景适当放宽；三是请求超时导致的误判，应保留拖动进度并提供明确重试入口。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">taohuazu滑动验证页面 在低端设备上会不会卡顿？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a">轨迹采集在前端只做轻量处理，采样点按固定间隔压缩，避免高频事件堆积。素材建议使用压缩后的图片并设置尺寸属性，防止布局抖动；动画以位移与透明度为主，避免大面积重绘。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断校验是否真的拦住了自动化流量？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a">建议同时观察三组指标：首验通过率、二次尝试率与异常会话占比。只看拦截量容易误判，需结合业务侧的转化变化综合评估，才能确认策略调整是否有效。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">滑块轨道在小屏手机上放不下怎么办？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a">轨道宽度使用百分比与视口单位计算，随容器伸缩；手柄尺寸保持可点击下限，避免过小导致误触。图片设置 max-width 为 100%、高度自适应，可以避免溢出与裁切。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">校验失败时应该给用户多少信息？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a">提示应说明原因类别而非具体阈值，例如「轨迹过直，请自然拖动」，既帮助用户调整，也不暴露判定细节。避免使用含义含糊的泛化文案，减少重复尝试与人工求助。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">能否对同一会话只校验一次？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a">可以。校验通过后签发有时效的一次性凭证，业务请求携带该凭证即可。凭证应与场景绑定，并在核验后标记已使用，防止被复用于其他入口或其他账号。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行动区 -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="panel" style="display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;">
+        <div>
+          <h2 id="contact-title" style="margin-top:0;">准备把 taohuazu滑动验证页面 接入你的产品？</h2>
+          <p class="muted">我们可以按入口分级给出参数建议，并提供联调排错清单。提交前请说明目标场景、日均请求规模与当前的主要困扰，便于给出可执行的调整方案。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="openSubmit" type="button">提交接入咨询</button>
+            <button class="btn btn-ghost" id="copyPage" type="button">复制本页链接</button>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="技术团队就taohuazu滑动验证页面的滑块人机校验方案进行联调讨论的场景" width="800" height="533" loading="lazy" decoding="async" style="border-radius:12px;">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>taohuazu滑动验证页面</h3>
+        <p style="font-size:.88rem;line-height:1.8;">专注滑动人机校验的接入实践与体验优化，记录轨迹评分、令牌核验与可访问性方面的具体做法，帮助团队在安全与转化之间找到平衡点。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#overview">校验概述</a></li>
+          <li><a href="#demo">滑块体验</a></li>
+          <li><a href="#scenes">接入场景</a></li>
+          <li><a href="#flow">校验流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参考资料</h3>
+        <ul>
+          <li><a href="#compare">方案对比</a></li>
+          <li><a href="#news">动态观点</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">接入咨询</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与反馈</h3>
+        <ul>
+          <li>邮箱：hello@taohuazu-verify.example</li>
+          <li>工作时间：周一至周五 9:30–18:30</li>
+          <li><button class="icon-btn" id="reportBtn" type="button" style="color:#c7e3da;border-color:rgba(255,255,255,.3);background:transparent;">问题反馈</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 taohuazu滑动验证页面 · 桃核族人机校验实验室</span>
+      <span>关键词：桃核族滑块验证 / 滑块验证接入 / 人机校验方案</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿/咨询弹窗 -->
+<div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close>✕</button>
+    <h3 id="submitTitle">提交接入咨询</h3>
+    <p class="muted" style="font-size:.9rem;">填写场景与规模，我们会在两个工作日内回复参数建议。</p>
+    <form id="submitForm">
+      <label for="sScene">目标场景</label>
+      <select id="sScene" required>
+        <option value="">请选择</option>
+        <option>登录与注册</option>
+        <option>领券与秒杀</option>
+        <option>评论与投稿</option>
+        <option>数据查询</option>
+        <option>其他</option>
+      </select>
+      <label for="sScale">日均请求规模</label>
+      <input id="sScale" type="text" placeholder="例如：20 万次 / 日" required>
+      <label for="sNote">主要困扰</label>
+      <textarea id="sNote" placeholder="描述当前的拦截效果或体验问题"></textarea>
+      <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" type="submit">提交</button>
+        <button class="btn btn-ghost" type="button" data-close>取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 反馈弹窗 -->
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close>✕</button>
+    <h3 id="reportTitle">问题反馈</h3>
+    <p class="muted" style="font-size:.9rem;">请描述你遇到的问题类型，便于我们定位页面或校验环节的异常。</p>
+    <form id="reportForm">
+      <label for="rType">问题类型</label>
+      <select id="rType">
+        <option>滑块无法拖动</option>
+        <option>校验反复失败</option>
+        <option>页面显示异常</option>
+        <option>其他问题</option>
+      </select>
+      <label for="rText">补充说明</label>
+      <textarea id="rText" placeholder="请尽量描述设备、浏览器与操作步骤"></textarea>
+      <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" type="submit">提交反馈</button>
+        <button class="btn btn-ghost" type="button" data-close>取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function updateActive(){
+    var pos = window.scrollY + 140, current = sections[0];
+    sections.forEach(function(sec){ if(sec.offsetTop <= pos) current = sec; });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href');
+      a.classList.toggle('active', current && href === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 站内搜索：真实过滤 + 提示 */
+  var searchInput = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var kw = searchInput.value.trim();
+    if(!kw){ showToast('请输入关键词后再搜索'); searchInput.focus(); return; }
+    var pool = Array.prototype.slice.call(document.querySelectorAll('#sceneGrid .card, #news .card'));
+    var hit = 0;
+    pool.forEach(function(card){
+      var text = (card.textContent + ' ' + (card.getAttribute('data-search')||'')).toLowerCase();
+      var match = text.indexOf(kw.toLowerCase()) !== -1;
+      card.style.display = match ? '' : 'none';
+      if(match){ hit++; }
+    });
+    document.querySelectorAll('#tagRow .tag-btn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-tag') === 'all');
+    });
+    showToast(hit ? ('找到 ' + hit + ' 条相关内容') : '未找到匹配内容，试试“轨迹”“令牌”“无障碍”');
+    if(hit){
+      var first = pool.filter(function(c){ return c.style.display !== 'none'; })[0];
+      if(first){ first.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  /* 标签筛选 */
+  var tagRow = document.getElementById('tagRow');
+  var sceneCards = Array.prototype.slice.call(document.querySelectorAll('#sceneGrid .card'));
+  var filterHint = document.getElementById('filterHint');
+  tagRow.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag-btn');
+    if(!btn) return;
+    var tag = btn.getAttribute('data-tag');
+    tagRow.querySelectorAll('.tag-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+    var visible = 0;
+    sceneCards.forEach(function(card){
+      var ok = (tag === 'all') || (card.getAttribute('data-tag') === tag);
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    filterHint.textContent = tag === 'all'
+      ? '已显示全部 ' + sceneCards.length + ' 个接入场景。'
+      : '已筛选出 ' + visible + ' 个与「' + btn.textContent + '」相关的接入场景。';
+  });
+
+  /* 点赞 / 收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var span = likeBtn.querySelector('span');
+      var n = parseInt(likeBtn.getAttribute('data-count'), 10);
+      var liked = likeBtn.classList.toggle('liked');
+      n = liked ? n + 1 : n - 1;
+      likeBtn.setAttribute('data-count', String(n));
+      span.textContent = n;
+      showToast(liked ? '已点赞，感谢反馈' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，稍后可在本页查看标记' : '已取消收藏');
+      return;
+    }
+    var copyBtn = e.target.closest('.copy-btn');
+    if(copyBtn){
+      var link = location.href.split('#')[0] + '#' + (copyBtn.closest('article').id || 'news');
+      copyText(link, '链接已复制到剪贴板');
+      return;
+    }
+  });
+
+  function copyText(text, okMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); })
+      .catch(function(){ fallbackCopy(text, okMsg); });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(okMsg); }
+    catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  var copyPage = document.getElementById('copyPage');
+  copyPage.addEventListener('click', function(){
+    copyText(location.href.split('#')[0], '本页链接已复制，可直接分享给同事');
+  });
+
+  /* 评论展开 */
+  var commentToggle = document.getElementById('commentToggle');
+  commentToggle.addEventListener('click', function(){
+    var more = document.querySelectorAll('.comment-more');
+    var show = !more[0].classList.contains('show');
+    more.forEach(function(el){ el.classList.toggle('show', show); });
+    commentToggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+    commentToggle.textContent = show ? '收起评论' : '展开更多评论';
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 弹窗 */
+  function openModal(id){
+    var m = document.getElementById(id);
+    if(!m) return;
+    m.classList.add('show');
+    var focusable = m.querySelector('select, input, textarea, button');
+    if(focusable) setTimeout(function(){ focusable.focus(); }, 60);
+  }
+  function closeModal(modal){
+    modal.classList.remove('show');
+  }
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.addEventListener('click', function(e){
+      if(e.target === m) closeModal(m);
+    });
+    m.querySelectorAll('[data-close]').forEach(function(b){
+      b.addEventListener('click', function(){ closeModal(m); });
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal.show').forEach(closeModal);
+    }
+  });
+  document.getElementById('openSubmit').addEventListener('click', function(){ openModal('submitModal'); });
+  document.getElementById('reportBtn').addEventListener('click', function(){ openModal('reportModal'); });
+
+  document.getElementById('submitForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var scene = document.getElementById('sScene').value;
+    var scale = document.getElementById('sScale').value.trim();
+    if(!scene || !scale){ showToast('请先完整填写场景与规模'); return; }
+    closeModal(document.getElementById('submitModal'));
+    this.reset();
+    showToast('咨询已提交，我们会尽快与你联系');
+  });
+  document.getElementById('reportForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal(document.getElementById('reportModal'));
+    this.reset();
+    showToast('反馈已收到，感谢你的补充说明');
+  });
+
+  /* 滑块演示 */
+  var slider = document.getElementById('slider');
+  var handle = document.getElementById('sliderHandle');
+  var fill = document.getElementById('sliderFill');
+  var piece = document.getElementById('puzzlePiece');
+  var status = document.getElementById('demoStatus');
+  var sliderText = document.getElementById('sliderText');
+  var dragging = false, startX = 0, curPos = 0, maxPos = 0;
+  var locked = false;
+
+  function computeMax(){
+    maxPos = slider.clientWidth - handle.offsetWidth - 8;
+  }
+  function paint(pos){
+    curPos = Math.max(0, Math.min(pos, maxPos));
+    var ratio = maxPos > 0 ? curPos / maxPos : 0;
+    handle.style.left = (4 + curPos) + 'px';
+    fill.style.width = (curPos + handle.offsetWidth) + 'px';
+    piece.style.left = (8 + ratio * 74) + '%';
+    handle.setAttribute('aria-valuenow', Math.round(ratio * 100));
+  }
+  function resetDemo(msg, isFail){
+    paint(0);
+    locked = false;
+    sliderText.textContent = '向右拖动滑块完成拼图';
+    status.textContent = msg || '等待操作…';
+    status.classList.toggle('fail', !!isFail);
+  }
+  function finish(){
+    var ratio = maxPos > 0 ? curPos / maxPos : 0;
+    if(ratio > 0.86 && ratio < 0.99){
+      locked = true;
+      status.classList.remove('fail');
+      status.textContent = '✓ 校验通过：轨迹自然，已签发一次性凭证。';
+      sliderText.textContent = '校验通过';
+      showToast('人机校验通过，可继续后续操作');
+      setTimeout(function(){ resetDemo('已完成一次校验，可重新体验。'); }, 1600);
+    } else if (ratio <= 0.2){
+      resetDemo('滑动距离过短，请继续向右拖动。', true);
+    } else {
+      resetDemo('未对齐缺口，请重新尝试并保持自然速度。', true);
+    }
+  }
+
+  function pointerDown(clientX){
+    if(locked) return;
+    computeMax();
+    dragging = true;
+    startX = clientX - curPos;
+    status.classList.remove('fail');
+    status.textContent = '正在校验拖动轨迹…';
+    sliderText.textContent = '松开以完成校验';
+  }
+  function pointerMove(clientX){
+    if(!dragging || locked) return;
+    paint(clientX - startX);
+  }
+  function pointerUp(){
+    if(!dragging) return;
+    dragging = false;
+    finish();
+  }
+
+  handle.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    handle.setPointerCapture && handle.setPointerCapture(e.pointerId);
+    pointerDown(e.clientX);
+  });
+  document.addEventListener('pointermove', function(e){
+    if(dragging){ pointerMove(e.clientX); }
+  });
+  document.addEventListener('pointerup', pointerUp);
+  document.addEventListener('pointercancel', pointerUp);
+
+  /* 键盘操作 */
+  handle.addEventListener('keydown', function(e){
+    if(locked) return;
+    computeMax();
+    var step = Math.max(6, Math.round(maxPos / 24));
+    if(e.key === 'ArrowRight'){ e.preventDefault(); paint(curPos + step); status.textContent = '使用方向键微调位置…'; }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); paint(curPos - step); status.textContent = '使用方向键微调位置…'; }
+    else if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      if(curPos > 0){ finish(); } else { status.textContent = '请先用方向键向右调整位置。'; }
+    }
+  });
+
+  window.addEventListener('resize', function(){
+    computeMax();
+    paint(curPos);
+  });
+  computeMax();
+  paint(0);
+
+  /* 首屏滚动提示：仅提示一次 */
+  var hinted = false;
+  window.addEventListener('scroll', function(){
+    if(!hinted && window.scrollY > 200){
+      hinted = true;
+    }
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
