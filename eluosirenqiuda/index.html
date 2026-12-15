@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>俄罗斯人球大又租_莫斯科大球场地租赁_城市足球预订</title>
+<meta name="description" content="俄罗斯人球大又租专注莫斯科及周边城市的足球、篮球、排球场馆短租与整租服务，提供在线选场、按小时计费、装备租借与赛事组织支持。">
+<link rel="canonical" href="https://www.russia-big-ball-rent.example/">
+<meta name="theme-color" content="#0f3d5c">
+<style>
+:root{
+  --brand:#0f3d5c;
+  --brand-2:#1c7f8f;
+  --accent:#e0683c;
+  --accent-soft:#f6e3d9;
+  --ink:#16232b;
+  --ink-soft:#4c5c66;
+  --line:#dbe4e8;
+  --bg:#f4f8f9;
+  --card:#ffffff;
+  --ok:#2f8a5b;
+  --radius:16px;
+  --shadow:0 12px 32px rgba(15,61,92,.10);
+  --shadow-sm:0 4px 14px rgba(15,61,92,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:700}
+h1{font-size:clamp(1.7rem,4.4vw,2.9rem);letter-spacing:.01em}
+h2{font-size:clamp(1.35rem,3vw,2rem)}
+h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+p{margin:0 0 1.1em}
+.container{width:min(1180px,92%);margin-inline:auto}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7rem 1rem;border-radius:0 0 10px 0;z-index:200}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.12rem;color:var(--brand);letter-spacing:.02em}
+.logo-mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#fff;font-size:1rem;font-weight:800;
+}
+.logo:hover{text-decoration:none}
+.nav-toggle{
+  display:none;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);
+  color:var(--brand);padding:.5rem .8rem;border-radius:10px;font-size:.95rem;cursor:pointer;
+}
+.nav{display:flex;align-items:center;gap:.2rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.55rem .8rem;border-radius:10px;color:var(--ink-soft);font-size:.95rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--accent-soft);color:var(--brand);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+.cta-top{
+  background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:10px;font-weight:700;font-size:.92rem;
+  border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;
+}
+.cta-top:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#0f3d5c 0%,#12557a 46%,#1c7f8f 100%);
+  color:#fff;
+  padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,5vw,3.5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -55% 40%;
+  height:520px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(224,104,60,.42),transparent 62%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.2rem);align-items:center}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.28);padding:.35rem .85rem;border-radius:999px;
+  font-size:.82rem;letter-spacing:.06em;margin-bottom:1rem;
+}
+.hero h1{color:#fff;margin-bottom:.7rem}
+.hero h1 span{color:#ffd9c6}
+.hero-lead{font-size:clamp(1rem,1.4vw,1.12rem);color:rgba(255,255,255,.9);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.8rem 1.35rem;border-radius:12px;font-weight:700;font-size:.96rem;cursor:pointer;
+  border:0;transition:transform .18s,box-shadow .18s,background .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#cf5a30;transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.22);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.42)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem}
+.hero-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.85rem 1rem}
+.hero-stat b{display:block;font-size:clamp(1.2rem,2.4vw,1.55rem);color:#ffd9c6}
+.hero-stat span{font-size:.82rem;color:rgba(255,255,255,.82)}
+.hero-card{
+  background:#fff;border-radius:20px;box-shadow:0 22px 48px rgba(6,26,38,.34);
+  padding:1.2rem;color:var(--ink);
+}
+.hero-card h2{font-size:1.05rem;margin-bottom:.8rem;color:var(--brand)}
+.booking-field{display:flex;flex-direction:column;gap:.55rem}
+.booking-field label{font-size:.84rem;color:var(--ink-soft);font-weight:600}
+.booking-field select,.booking-field input{
+  width:100%;padding:.7rem .8rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;background:#fbfdfd;color:var(--ink);
+}
+.booking-field select:focus,.booking-field input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(28,127,143,.16)}
+.booking-hint{font-size:.82rem;color:var(--ink-soft);margin:.5rem 0 0}
+.booking-result{
+  margin-top:.85rem;padding:.75rem .9rem;border-radius:12px;background:#eef7f4;
+  border:1px dashed #9cc9b4;color:#1d5c42;font-size:.9rem;font-weight:600;display:none;
+}
+.booking-result.show{display:block}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:44em;margin-bottom:2rem}
+.section-head h2{color:var(--brand)}
+.section-head p{color:var(--ink-soft);margin-bottom:0}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);padding:.28rem .7rem;border-radius:8px;margin-bottom:.8rem;
+}
+.bg-white{background:#fff}
+.bg-tint{background:linear-gradient(180deg,#eef5f6,#f4f8f9)}
+
+/* filters */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.5rem}
+.filter-bar input[type="search"]{
+  flex:1 1 240px;min-width:200px;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;
+  font-size:.95rem;font-family:inherit;background:#fff;
+}
+.filter-bar input[type="search"]:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(28,127,143,.16)}
+.chip{
+  padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-soft);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-note{font-size:.86rem;color:var(--ink-soft);margin:0 0 1.2rem}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c2d7de}
+.card-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e6eef0}
+.card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .card-thumb img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.75rem;left:.75rem;background:rgba(15,61,92,.9);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.25rem .6rem;border-radius:8px;letter-spacing:.03em;
+}
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.06rem;color:var(--brand)}
+.card-meta{font-size:.85rem;color:var(--ink-soft);margin:0}
+.card-text{font-size:.92rem;color:var(--ink-soft);margin:0;flex:1}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.35rem}
+.price{font-weight:800;color:var(--accent);font-size:1.02rem}
+.price small{font-weight:600;color:var(--ink-soft);font-size:.78rem}
+.card-actions{display:flex;gap:.5rem;margin-top:.5rem}
+.mini-btn{
+  flex:1;padding:.5rem .6rem;border-radius:10px;border:1px solid var(--line);background:#fbfdfd;
+  font-size:.86rem;font-weight:700;color:var(--brand);cursor:pointer;transition:all .18s;font-family:inherit;
+}
+.mini-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.mini-btn.saved{background:#fdf1e9;border-color:var(--accent);color:#b54a22}
+.mini-btn[aria-pressed="true"]{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.empty-note{
+  grid-column:1/-1;padding:1.6rem;text-align:center;background:#fff;border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--ink-soft);font-weight:600;
+}
+
+/* feature list */
+.feature-grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.feature{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:1.3rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.feature-ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:.8rem;
+  background:linear-gradient(140deg,#e6f2f4,#d6ecf0);color:var(--brand);font-weight:800;font-size:1rem;
+}
+.feature h3{font-size:1.02rem;margin-bottom:.5rem}
+.feature p{font-size:.92rem;color:var(--ink-soft);margin:0}
+
+/* steps */
+.steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));counter-reset:s}
+.step{background:#fff;border-left:4px solid var(--brand-2);border-radius:12px;padding:1.1rem 1.2rem;box-shadow:var(--shadow-sm)}
+.step b{display:block;color:var(--accent);font-size:.82rem;letter-spacing:.14em;margin-bottom:.35rem}
+.step h3{font-size:1rem;margin-bottom:.4rem}
+.step p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+/* article + aside */
+.two-col{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start}
+.article p{color:var(--ink-soft)}
+.article h3{color:var(--brand);margin-top:1.4rem}
+.article ul{color:var(--ink-soft);padding-left:1.2rem}
+.article li{margin-bottom:.5rem}
+.aside{position:sticky;top:88px;display:flex;flex-direction:column;gap:1rem}
+.aside-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow-sm)}
+.aside-card h3{font-size:1rem;color:var(--brand)}
+.aside-card p{font-size:.9rem;color:var(--ink-soft);margin-bottom:.8rem}
+.quote{border-left:3px solid var(--accent);padding-left:.9rem;color:var(--ink);font-style:normal;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{font-size:.78rem;background:#eef5f6;color:var(--brand);padding:.25rem .6rem;border-radius:8px;font-weight:600}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:.75rem;max-width:900px;margin-inline:auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1rem 1.15rem;background:#fff;border:0;cursor:pointer;font-family:inherit;
+  font-size:1rem;font-weight:700;color:var(--brand);text-align:left;
+}
+.faq-q:hover{background:#f7fbfc}
+.faq-q .plus{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#e6f2f4;color:var(--brand);display:grid;place-items:center;font-weight:800;transition:transform .22s,background .22s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{padding:0 1.15rem;max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;color:var(--ink-soft);font-size:.94rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1.05rem}
+.faq-a p{margin:0}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand),#14587e 55%,var(--brand-2));
+  color:#fff;border-radius:22px;padding:clamp(1.6rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.3fr 1fr;gap:1.6rem;align-items:center;
+}
+.cta-band h2{color:#fff;margin-bottom:.5rem}
+.cta-band p{color:rgba(255,255,255,.88);margin:0}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:flex-end}
+.cta-actions .btn-ghost{background:rgba(255,255,255,.14)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.75rem 1.1rem;border-radius:12px;font-size:.9rem;font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:180;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:150;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-2)}
+
+/* footer */
+.site-footer{background:#0c2f47;color:rgba(255,255,255,.78);padding:2.6rem 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:rgba(255,255,255,.8)}
+.site-footer a:hover{color:#ffd9c6}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem;font-size:.9rem}
+.footer-desc{font-size:.9rem;max-width:32em}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:2rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{scroll-behavior:auto !important}
+}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .two-col{grid-template-columns:1fr}
+  .aside{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+  .cta-actions{justify-content:flex-start}
+}
+@media (max-width:820px){
+  .nav-toggle{display:inline-flex}
+  .nav{
+    position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4%;gap:.1rem;
+    box-shadow:0 14px 28px rgba(15,61,92,.10);
+    display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.8rem .7rem;border-radius:8px}
+  .header-inner{flex-wrap:wrap}
+  .cta-top{display:none}
+  .hero-stats{grid-template-columns:1fr;gap:.6rem}
+}
+@media (max-width:560px){
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding-top:1.8rem}
+  .btn{width:100%}
+  .hero-actions{flex-direction:column}
+  .section-head{margin-bottom:1.4rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="俄罗斯人球大又租 首页">
+      <span class="logo-mark" aria-hidden="true">球</span>
+      <span>俄罗斯人球大又租</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+      <span aria-hidden="true">☰</span> 菜单
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav" id="primaryNav">
+        <li><a href="#venues" class="active">场馆预订</a></li>
+        <li><a href="#services">租借服务</a></li>
+        <li><a href="#howto">预订流程</a></li>
+        <li><a href="#guide">选场指南</a></li>
+        <li><a href="#cities">城市覆盖</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="cta-top" id="navCta">立即选场</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-tag">莫斯科 · 圣彼得堡 · 叶卡捷琳堡 · 新西伯利亚</span>
+        <h1 id="heroTitle">俄罗斯人<span>球大又租</span>：大球场地，短租长租都合适</h1>
+        <p class="hero-lead">
+          俄罗斯人球大又租是一站式大球场地租赁品牌。我们运营覆盖多座城市的室内外足球场、篮球馆、排球场与综合体育馆，
+          提供按小时短租、按周整租、长期包场、装备租借与赛事支持。无论你要踢一场冬夜五人制，还是组织一场企业篮球联赛，
+          都能在几分钟内完成选场和预约。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#venues">查看可租场地</a>
+          <button class="btn btn-ghost" data-copy="https://www.russia-big-ball-rent.example/">复制本站链接</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>68 片</b><span>自营与合作场地</span></div>
+          <div class="hero-stat"><b>14 座</b><span>服务覆盖城市</span></div>
+          <div class="hero-stat"><b>7×20h</b><span>全年无休开放时段</span></div>
+        </div>
+      </div>
+      <div class="hero-card" aria-labelledby="quickTitle">
+        <h2 id="quickTitle">快速选场</h2>
+        <div class="booking-field">
+          <label for="qCity">选择城市</label>
+          <select id="qCity">
+            <option value="莫斯科">莫斯科</option>
+            <option value="圣彼得堡">圣彼得堡</option>
+            <option value="叶卡捷琳堡">叶卡捷琳堡</option>
+            <option value="新西伯利亚">新西伯利亚</option>
+            <option value="喀山">喀山</option>
+          </select>
+        </div>
+        <div class="booking-field" style="margin-top:.7rem">
+          <label for="qType">选择项目</label>
+          <select id="qType">
+            <option value="足球">室内足球</option>
+            <option value="篮球">篮球</option>
+            <option value="排球">排球</option>
+            <option value="综合">综合体育馆</option>
+          </select>
+        </div>
+        <div class="booking-field" style="margin-top:.7rem">
+          <label for="qTime">期望时段</label>
+          <input id="qTime" type="time" value="19:00">
+        </div>
+        <button class="btn btn-primary" id="quickCheck" style="width:100%;margin-top:.9rem">检查可租情况</button>
+        <p class="booking-hint">提交后系统会按所选条件给出可租提示，实际档期以场地确认为准。</p>
+        <div class="booking-result" id="quickResult" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="venues" class="bg-white" aria-labelledby="venuesTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Venues</span>
+        <h2 id="venuesTitle">俄罗斯人球大又租 · 可租场地一览</h2>
+        <p>按城市、项目与关键词筛选场地。每片场地都标注场地规格、开放时段与参考时价，方便你快速判断是否匹配队伍人数与踢球强度。</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <input type="search" id="venueSearch" placeholder="搜索城市、项目或场地名称，如：莫斯科 足球" aria-label="搜索场地">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="足球">足球</button>
+        <button class="chip" data-filter="篮球">篮球</button>
+        <button class="chip" data-filter="排球">排球</button>
+        <button class="chip" data-filter="综合">综合馆</button>
+      </div>
+      <p class="search-note" id="searchNote" role="status" aria-live="polite">当前显示全部 6 片推荐场地。</p>
+
+      <div class="grid" id="venueGrid">
+        <article class="card reveal" data-type="足球" data-keywords="莫斯科 室内足球 五人制 草皮 夜场">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=800&q=70" alt="莫斯科室内五人制足球场铺设人造草皮，顶部照明亮起">
+            <span class="badge">室内足球</span>
+          </div>
+          <div class="card-body">
+            <h3>莫斯科北环室内足球场</h3>
+            <p class="card-meta">莫斯科 · 五人制 · 人造草皮 · 20:00–02:00 有夜场</p>
+            <p class="card-text">标准五人制尺寸，场边设观众席与更衣间。冬季恒温，适合公司球队固定周中训练，也支持整场包租做小型杯赛。</p>
+            <div class="price-row"><span class="price">₽3,800 <small>/ 小时</small></span></div>
+            <div class="card-actions">
+              <button class="mini-btn" data-like>👍 推荐 <span data-count>126</span></button>
+              <button class="mini-btn" data-save>收藏场地</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-type="篮球" data-keywords="圣彼得堡 篮球馆 木地板 训练 联赛">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=70" alt="圣彼得堡室内篮球馆木地板球场，篮架与看台清晰可见">
+            <span class="badge">篮球</span>
+          </div>
+          <div class="card-body">
+            <h3>圣彼得堡河畔篮球馆</h3>
+            <p class="card-meta">圣彼得堡 · 全场 · 木地板 · 可拆分半场</p>
+            <p class="card-text">专业运动木地板与可调篮架，支持半场计时租用。周末常被高校联赛与企业杯赛预定，建议提前三天锁定档期。</p>
+            <div class="price-row"><span class="price">₽4,200 <small>/ 小时</small></span></div>
+            <div class="card-actions">
+              <button class="mini-btn" data-like>👍 推荐 <span data-count>98</span></button>
+              <button class="mini-btn" data-save>收藏场地</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-type="排球" data-keywords="叶卡捷琳堡 排球馆 六人制 网高 训练">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1592656094267-764a45160876?auto=format&fit=crop&w=800&q=70" alt="排球网与球网立柱特写，背景为室内排球场">
+            <span class="badge">排球</span>
+          </div>
+          <div class="card-body">
+            <h3>叶卡捷琳堡中区排球馆</h3>
+            <p class="card-meta">叶卡捷琳堡 · 六人制 · 可调网高 · 附带护垫</p>
+            <p class="card-text">球场四周留足缓冲带，网高可调，适合混合组队与青少年训练。提供计分牌、训练球与毛巾租借服务。</p>
+            <div class="price-row"><span class="price">₽2,900 <small>/ 小时</small></span></div>
+            <div class="card-actions">
+              <button class="mini-btn" data-like>👍 推荐 <span data-count>74</span></button>
+              <button class="mini-btn" data-save>收藏场地</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-type="综合" data-keywords="新西伯利亚 综合馆 羽毛球 篮球 多功能">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=800&q=70" alt="新西伯利亚多功能综合体育馆内部，球场照明均匀">
+            <span class="badge">综合馆</span>
+          </div>
+          <div class="card-body">
+            <h3>新西伯利亚滨河综合馆</h3>
+            <p class="card-meta">新西伯利亚 · 可切换篮球/排球/羽毛球</p>
+            <p class="card-text">一馆多用，按需切换场地线。适合中小型企业团建与社区联赛，可同时预订两片场地并配备休息区。</p>
+            <div class="price-row"><span class="price">₽3,300 <small>/ 小时</small></span></div>
+            <div class="card-actions">
+              <button class="mini-btn" data-like>👍 推荐 <span data-count>61</span></button>
+              <button class="mini-btn" data-save>收藏场地</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-type="足球" data-keywords="莫斯科 室外足球 七人制 灯光 周末">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=800&q=70" alt="室外七人制足球场在暮色中开启高杆照明">
+            <span class="badge">室外足球</span>
+          </div>
+          <div class="card-body">
+            <h3>莫斯科东郊七人制球场</h3>
+            <p class="card-meta">莫斯科 · 七人制 · 高杆照明 · 周末可包整场</p>
+            <p class="card-text">天然与拼接混合草面，配备更衣室与停车位。适合周末友谊赛和社区杯赛，租满四小时可申请场地布置支持。</p>
+            <div class="price-row"><span class="price">₽5,100 <small>/ 小时</small></span></div>
+            <div class="card-actions">
+              <button class="mini-btn" data-like>👍 推荐 <span data-count>143</span></button>
+              <button class="mini-btn" data-save>收藏场地</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-type="篮球" data-keywords="喀山 篮球场 室外 三人制 街头">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=70" alt="喀山室外三人制篮球场地，地面划线与篮架完整">
+            <span class="badge">三人篮球</span>
+          </div>
+          <div class="card-body">
+            <h3>喀山老城街头篮球场</h3>
+            <p class="card-meta">喀山 · 三人制 · 室外 · 白天与夜场可选</p>
+            <p class="card-text">适合街头风格三人制比赛与拍摄活动，场边设有遮阳座椅与补给点。租用两小时以上可享球具打包价。</p>
+            <div class="price-row"><span class="price">₽1,800 <small>/ 小时</small></span></div>
+            <div class="card-actions">
+              <button class="mini-btn" data-like>👍 推荐 <span data-count>52</span></button>
+              <button class="mini-btn" data-save>收藏场地</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="bg-tint" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Rental Services</span>
+        <h2 id="servicesTitle">球大又租 · 不只是场地，还有整套租借方案</h2>
+        <p>俄罗斯人球大又租把“租”这件事做得更细：场地、装备、器材、计时系统乃至赛后恢复空间，都可以按需组合，省去临时采购与搬运输送的麻烦。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature reveal">
+          <div class="feature-ico">01</div>
+          <h3>按小时灵活短租</h3>
+          <p>工作日晚间、周末白天、节假日档期均可零散预订。支持提前两小时锁定，临时加时可在现场向管理员申请顺延。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">02</div>
+          <h3>整周与季度包场</h3>
+          <p>为固定球队与联赛提供整周、整月、整季的包场方案，锁定同一时段与同一片场地，减少每周抢档期的沟通成本。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">03</div>
+          <h3>球具与装备租借</h3>
+          <p>比赛用球、训练球、护具、计分牌、边线标等均可随场地一起租用，按套计价，归还时由管理员统一清点。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">04</div>
+          <h3>赛事组织支持</h3>
+          <p>提供赛程排布建议、裁判协调、计时与记录台支持，适合企业内部联赛与社区杯赛使用，减少自行组织的人力投入。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">05</div>
+          <h3>更衣与休息空间</h3>
+          <p>多数场地配套更衣间与休息区，部分场馆可加租淋浴与储物柜，适合冬夜训练后快速换装返程。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">06</div>
+          <h3>企业团建打包</h3>
+          <p>按人数配置场地数量与休息区，支持半日与全日方案。可协助安排热身环节与小型淘汰赛流程。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto" class="bg-white" aria-labelledby="howtoTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How It Works</span>
+        <h2 id="howtoTitle">四步完成预订</h2>
+        <p>从选场到入场最短可在十分钟内完成。以下流程适用于俄罗斯人球大又租全部自营与合作场地。</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><b>STEP 01</b><h3>选城市与项目</h3><p>先确定城市、项目类型和大致时段，系统会列出符合条件且尚可预订的场地。</p></div>
+        <div class="step reveal"><b>STEP 02</b><h3>核对场地规格</h3><p>查看场地尺寸、地面材质、灯光与配套，确认人数与强度是否匹配。</p></div>
+        <div class="step reveal"><b>STEP 03</b><h3>提交租用申请</h3><p>填写人数、时长、是否需要装备租借，提交后由场地方确认档期。</p></div>
+        <div class="step reveal"><b>STEP 04</b><h3>到场签到入场</h3><p>凭预约信息到前台签到，领取钥匙与球具，结束后按约定归还。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="bg-tint" aria-labelledby="guideTitle">
+    <div class="wrap two-col">
+      <div class="article reveal">
+        <span class="eyebrow">Guide</span>
+        <h2 id="guideTitle">俄罗斯大球场地怎么选：从人数到时段的一次讲清</h2>
+        <p>很多人第一次订大球场地时，最怕选错尺寸。场地太小，跑动受限；场地太大，租用成本又高。俄罗斯人球大又租在长期运营中整理出一套简单的判断方式，帮助球队用更短时间选到合适的场地。</p>
+        <h3>先看人数，再看位置</h3>
+        <p>五人制足球适合 6 至 10 人轮换，七人制适合 12 至 16 人，整场十一人制则更适合有完整替补席的队伍。篮球半场适合 6 人以内，全场建议 8 人以上轮换。排球以六人制为主，室内场地对缓冲带要求更高，人数不宜超过场地容纳上限。</p>
+        <h3>时段决定体感体验</h3>
+        <p>冬季夜间室外场地温度低，室内恒温场馆更适合高频训练；夏季白天光线充足，室外球场性价比高。周末黄金时段通常需要提前更久锁定，工作日上午则常有较高可用率，适合团队拍摄、训练营与青少年课程。</p>
+        <h3>地面材质影响受伤风险</h3>
+        <p>人造草皮适合足球快速转向，木地板适合篮球的跳跃与急停，塑胶与运动地垫更适合排球与综合球场。下单前建议向场地方确认地面维护周期与灯光照度，这两项往往比装修新旧更影响使用体验。</p>
+        <h3>租借装备能省下多少事</h3>
+        <p>一支临时组队的球队，往往缺球、缺护具、缺计分牌。俄罗斯人球大又租提供按套租借，出场前统一领取，结束后统一归还，避免各自携带与漏带。对于跨城比赛队伍，这一点尤其省心。</p>
+        <h3>长期包场比散租更稳</h3>
+        <p>如果球队已经有固定的周中训练日，包场能锁定时段，避免微信群反复确认。多数场馆愿意为长期客户保留同一片场地，前提是提前约定续订与退订规则，减少临时变动的沟通成本。</p>
+        <blockquote class="quote">选场地不是挑最贵的，而是挑最贴合队伍节奏的那一片。俄罗斯人球大又租希望把选择过程变得直接、透明、可预期。</blockquote>
+      </div>
+
+      <aside class="aside reveal" aria-labelledby="asideTitle">
+        <div class="aside-card">
+          <h3 id="asideTitle">热门租借标签</h3>
+          <p>按标签快速判断需求方向，到场馆页筛选时更省时间。</p>
+          <div class="tags">
+            <span class="tag">大球场地短租</span>
+            <span class="tag">莫斯科足球场</span>
+            <span class="tag">圣彼得堡篮球馆</span>
+            <span class="tag">六人制排球馆</span>
+            <span class="tag">冬季室内恒温</span>
+            <span class="tag">夜场照明</span>
+            <span class="tag">企业联赛</span>
+            <span class="tag">装备租借</span>
+          </div>
+        </div>
+        <div class="aside-card">
+          <h3>档期提醒</h3>
+          <p>12 月至次年 2 月是室内场馆旺季，周末晚间档紧张；建议提前四至六天确认。夏季室外场地充足，可接受临时加时。</p>
+          <button class="btn btn-primary" style="width:100%" id="copyLink">复制本页链接分享给队友</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="cities" class="bg-white" aria-labelledby="citiesTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cities</span>
+        <h2 id="citiesTitle">服务城市与场地供给概况</h2>
+        <p>俄罗斯人球大又租目前覆盖 14 座城市，其中以下五座城市场地最集中，可租时段也最完整。</p>
+      </div>
+      <div class="grid">
+        <div class="feature reveal">
+          <div class="feature-ico">莫</div>
+          <h3>莫斯科</h3>
+          <p>室内足球与综合馆资源最丰富，夜场持续到凌晨。适合固定球队周中训练与周末杯赛，交通接驳选择多。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">圣</div>
+          <h3>圣彼得堡</h3>
+          <p>篮球馆与排球场集中在河畔片区，木地板场馆比例高，适合联赛型长期租用与校际友谊赛。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">叶</div>
+          <h3>叶卡捷琳堡</h3>
+          <p>排球与综合馆供给稳定，网高可调场地较多，适合混合组队与青少年训练课程。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">新</div>
+          <h3>新西伯利亚</h3>
+          <p>多功能综合馆是主力，一馆多用模式适合中小企业团建，可按需切换篮球、排球与羽毛球。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">喀</div>
+          <h3>喀山</h3>
+          <p>街头篮球与三人制场地辨识度高，适合快节奏小型比赛与内容拍摄，租用门槛低。</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-ico">+</div>
+          <h3>其他城市</h3>
+          <p>下诺夫哥罗德、萨马拉、罗斯托夫、乌法等城市持续补充合作场地，可按城市搜索查看当前档期。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-tint" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2 id="ctaTitle">准备好开球了吗？</h2>
+          <p>把人数、时段和项目告诉我们，俄罗斯人球大又租帮你把场地、装备与流程一次配齐。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#venues">回到场地列表</a>
+          <a class="btn btn-ghost" href="#faq">查看常见问题</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="bg-white" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-inline:auto;text-align:center">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于大球场地租赁的常见问题</h2>
+        <p style="margin-inline:auto">整理自俄罗斯人球大又租场馆前台与客服的日常咨询。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">临时加时怎么办？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>若后续时段未被预订，可在现场向管理员申请顺延，按实际增加的小时数补费。建议在租用结束前半小时提出，方便前台核对档期。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">场地可以只租半场吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>篮球与综合馆支持半场计时租用，足球场一般按整片出租。部分室外七人制场地可在低峰时段拆分，具体以场馆标注为准。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">装备租借需要额外押金吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>球类与计分牌按套计费，通常无需额外押金；护具类装备会登记领用数量，归还时由管理员清点。损坏或丢失按公示价格赔偿。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">下雨或极端天气会怎么处理？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>室外场地遇雨雪或极端低温，可免费改期至同类时段；也可在有空档的前提下转入室内场馆，差价按各场馆报价补足。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">可以组织正式比赛吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。租满四小时以上的整片场地，可提出赛事支持需求，包括赛程排布建议、计时与记录台安排，裁判协调视场馆资源另行确认。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" aria-labelledby="footerTitle">
+  <div class="wrap">
+    <h2 id="footerTitle" style="position:absolute;left:-9999px">页脚信息</h2>
+    <div class="footer-grid">
+      <div>
+        <h3>俄罗斯人球大又租</h3>
+        <p class="footer-desc">专注大球场地租赁与装备租借，让每一支球队都能快速找到合适场地。俄罗斯人球大又租坚持档期透明、计费清晰、现场有人对接。</p>
+      </div>
+      <div>
+        <h3>热门项目</h3>
+        <ul>
+          <li><a href="#venues">室内足球场租赁</a></li>
+          <li><a href="#venues">篮球馆半场预订</a></li>
+          <li><a href="#venues">六人制排球馆</a></li>
+          <li><a href="#venues">综合体育馆包场</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务城市</h3>
+        <ul>
+          <li><a href="#cities">莫斯科</a></li>
+          <li><a href="#cities">圣彼得堡</a></li>
+          <li><a href="#cities">叶卡捷琳堡</a></li>
+          <li><a href="#cities">新西伯利亚</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>快速链接</h3>
+        <ul>
+          <li><a href="#howto">预订流程</a></li>
+          <li><a href="#guide">选场指南</a></li>
+          <li><a href="#services">租借服务</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 俄罗斯人球大又租 · 大球场地震地租赁与装备租借服务</span>
+      <span>档期与价格以场馆实时确认为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SportsActivityLocation",
+  "name":"俄罗斯人球大又租",
+  "description":"俄罗斯人球大又租提供足球、篮球、排球与综合体育馆的短租、整租与装备租借服务，覆盖莫斯科等14座城市。",
+  "url":"https://www.russia-big-ball-rent.example/",
+  "areaServed":["莫斯科","圣彼得堡","叶卡捷琳堡","新西伯利亚","喀山"],
+  "sport":["足球","篮球","排球"],
+  "priceRange":"₽1800-₽5100",
+  "openingHours":"Mo-Su 07:00-20:00"
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- toast helper ---- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---- mobile nav ---- */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 820){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---- hero quick check ---- */
+  var quickCheck = document.getElementById('quickCheck');
+  var quickResult = document.getElementById('quickResult');
+  quickCheck.addEventListener('click', function(){
+    var city = document.getElementById('qCity').value;
+    var type = document.getElementById('qType').value;
+    var time = document.getElementById('qTime').value;
+    if(!time){ time = '19:00'; }
+    quickResult.textContent = city + ' · ' + type + ' · ' + time + ' 前后时段显示有空档，确认后将由场馆回电核对。';
+    quickResult.classList.add('show');
+    showToast('已提交选场条件：' + city + type);
+  });
+
+  /* ---- venue search + filter ---- */
+  var searchInput = document.getElementById('venueSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#venueGrid .card'));
+  var note = document.getElementById('searchNote');
+  var activeFilter = 'all';
+  var emptyNote = document.createElement('div');
+  emptyNote.className = 'empty-note';
+  emptyNote.textContent = '没有匹配的场地，换个关键词或切换类别试试。';
+  emptyNote.style.display = 'none';
+  document.getElementById('venueGrid').appendChild(emptyNote);
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var type = card.getAttribute('data-type');
+      var kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var title = (card.querySelector('h3').textContent || '').toLowerCase();
+      var matchType = (activeFilter === 'all') || (type === activeFilter);
+      var matchText = (!q) || kw.indexOf(q) > -1 || title.indexOf(q) > -1;
+      var show = matchType && matchText;
+      card.style.display = show ? '' : 'none';
+      if(show){ visible++; }
+    });
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+    var tail = q ? '，关键词“' + q + '”' : '';
+    note.textContent = '当前显示 ' + visible + ' 片场地' + tail + (activeFilter === 'all' ? '。' : '（类别：' + activeFilter + '）。');
+  }
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* ---- like + save ---- */
+  document.addEvent? null : null;
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('[data-like]');
+    if(likeBtn){
+      var cnt = likeBtn.querySelector('[data-count]');
+      var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+      var n = parseInt(cnt.textContent, 10) || 0;
+      if(pressed){
+        cnt.textContent = Math.max(0, n - 1);
+        likeBtn.setAttribute('aria-pressed','false');
+        likeBtn.innerHTML = '👍 推荐 <span data-count>' + (n - 1) + '</span>';
+        likeBtn.style.background = '';
+      } else {
+        cnt.textContent = n + 1;
+        likeBtn.setAttribute('aria-pressed','true');
+        likeBtn.innerHTML = '👍 已推荐 <span data-count>' + (n + 1) + '</span>';
+        showToast('已为这片场地加一票推荐');
+      }
+      return;
+    }
+    var saveBtn = e.target.closest('[data-save]');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '收藏场地';
+      showToast(saved ? '已加入收藏，稍后可在个人列表查看' : '已取消收藏');
+    }
+  });
+
+  /* ---- faq ---- */
+  var faqButtons = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
+  faqButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---- copy link ---- */
+  function copyLink(){
+    var url = 'https://www.russia-big-ball-rent.example/';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可以发给队友了');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前环境不支持自动复制，请手动复制链接');
+    }
+  }
+  var copyLinkBtn = document.getElementById('copyLink');
+  if(copyLinkBtn){ copyLinkBtn.addEventListener('click', copyLink); }
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('[data-copy]');
+    if(c){ copyLink(); }
+  });
+
+  /* ---- cta scroll ---- */
+  var navCta = document.getElementById('navCta');
+  if(navCta){
+    navCta.addEventListener('click', function(){
+      document.getElementById('venues').scrollIntoView({behavior:'smooth'});
+    });
+  }
+
+  /* ---- back to top ---- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---- nav active on scroll ---- */
+  var sections = ['venues','services','howto','guide','cities','faq'];
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#primaryNav a'));
+  function syncNav(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos){ current = id; }
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href').replace('#','');
+      if(href === current){ a.classList.add('active'); }
+      else { a.classList.remove('active'); }
+    });
+  }
+  window.addEventListener('scroll', syncNav, {passive:true});
+  syncNav();
+
+  /* ---- reveal on scroll ---- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
